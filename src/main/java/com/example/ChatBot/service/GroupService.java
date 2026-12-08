@@ -42,6 +42,7 @@ public class GroupService {
      * document.
      */
     public boolean isUserMember(String groupId, String mobile) {
-        return groupRepository.existsByIdAndMembers(groupId, mobile);
+        GroupDocument group = getGroup(groupId);
+        return group == null || group.getMembers().contains(mobile);
     }
 }
